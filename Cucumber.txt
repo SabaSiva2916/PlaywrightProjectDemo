@@ -1,0 +1,98 @@
+Installation: npm install @cucumber/cucumber
+-----------------------------------------
+
+To run:
+------------------
+npx cucumber-js
+
+
+
+---------------------------------
+cucumber.json
+----------------------------
+{
+
+    "default":{
+
+        "paths":["features/*.feature"],
+        "require":["stepdef/*.js"]
+        
+    }
+
+}
+
+
+----------------------------
+LoginStepdef:
+
+
+import { Given, Then, When } from "@cucumber/cucumber";
+import { BaseClass } from "../base/BaseClass.js";
+import { LoginPage } from "../page/LoginPage.js";
+import { SearchHotelPage } from "../page/SearchHotelPage.js";
+import { expect } from "@playwright/test";
+
+let base;
+  
+Given('User launch the adactin application', {timeout:60000},async function () {
+     base =   await BaseClass.browserLaunch();
+     await base.enterUrl("https://adactinhotelapp.com/index.php");
+
+});
+       
+When('User enter username {string} and password {string}', async function (un, pw) {
+  const loginPage =   new LoginPage(base.page, base.context, base.browser);
+  await  loginPage.loginApp(un, pw);
+});
+
+When('User click on login button', function () {
+
+});
+
+ 
+Then('User verify success and welcome message', async function () {
+    const searchPage = new SearchHotelPage(base.page, base.context, base.browser);
+      await expect(searchPage.getTxtWelcomeMsg()).toBeVisible();
+      expect(await searchPage.getTxtUserName()).toContain("nitish123");
+      expect(await searchPage.getTxtUserName()).toBe("Hello nitish123!");
+    
+
+});
+
+
+
+------------------
+
+
+Loginfeature file:
+
+Feature: Test Automation for login
+
+Scenario: Verify user perform login
+Given User launch the adactin application
+When User enter username "nitish123" and password "088LBD"
+And User click on login button
+Then User verify success and welcome message
+
+-------------------------
+
+package.json
+
+{
+  "name": "playwright-cucumber",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.5.2"
+  }
+}
+
+----------------------

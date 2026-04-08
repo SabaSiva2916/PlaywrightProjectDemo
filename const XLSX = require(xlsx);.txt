@@ -1,0 +1,31 @@
+const XLSX = require("xlsx");
+const path = require("path");
+
+//Read file
+const filePath = path.join(__dirname, "playwrigthTestData.xlsx");
+const workbook = XLSX.readFile(filePath);
+const sheetName = workbook.SheetNames[0];
+const sheet = workbook.Sheets[sheetName];
+//To find range
+const range = XLSX.utils.decode_range(sheet["!ref"]);
+
+//range.s - starting point
+//range.e - ending point
+
+//range.s.r -starting row
+//range.e.e -ending row
+
+//range.s.c -starting column
+//range.e.c -ending column
+
+for (let row = range.s.r; row <= range.e.r; row++) {
+  let rowData = [];
+//For every row we create an new empty array. this array will store all column values of the row
+
+  for (let col = range.s.c; col <= range.e.c; col++) {
+    const cellAddress = XLSX.utils.encode_cell({ r: row, c: col });//It will convert row and column index to cell address like A1, B2 etc
+    const cell = sheet[cellAddress];
+    rowData.push(cell ? cell.v : null); // Push cell value or empty string if cell is undefined
+  }
+
+  console.log(rowData);

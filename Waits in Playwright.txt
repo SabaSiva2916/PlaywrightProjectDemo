@@ -1,0 +1,67 @@
+Waits in Playwright:
+----------------
+ Wait is used to handle synchronization.It ensures the script waits untill an element or condition is ready before perfoming an actions.
+
+4 types of waits in playwright:
+1.Auto wait
+2.waitForSelector()
+3.waitForTimeOut()
+4.waitForLoadState()
+5.WaitFOrURL()
+6.WaitForFunction()
+
+Auto wait --> Default wait
+---------------------------------
+ playwrigth automatically wait before performing action like clik, fill etc.
+It wait for the element to be:
+ visible
+ Enable
+ stable
+
+Syntax:
+ await page.locator();
+
+WaitForSelector()
+-------------------
+  Waits untill an element appears in the DOM
+
+Syntax:
+ await page.waitForSelector("#username");
+It wait untill the element #username appears.
+
+For Selector we can also specify state
+ attached
+ detached
+ visible
+ hidden
+
+waitForTimeOut()
+---------------
+ We are going to forces the test to wait for a fixed time
+
+syntax:
+ await page.waitForTimeout(5000);
+
+waitForLoadState()
+---------------- 
+ wait for page loading to complete
+SyntaxL
+ await page.waitForLoadState();
+
+We can pass different type of load state
+ 1.load
+ 2.domcontentloaded
+ 3.networkidle
+
+load ---> It wait for page fully loaded
+domcontentloaded --> Wait for DOM loaded
+networkidle --> no network requst for 500ms
+
+
+waitForURL()
+-------------
+ It waits until the page navigates to a specific url
+Syntax:
+ await page.waitForURL("");
+
+

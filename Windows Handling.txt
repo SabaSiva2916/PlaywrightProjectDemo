@@ -1,0 +1,23 @@
+Windows Handling:
+--------------------
+test("WindowsHandling', async () =>{
+    const browser = await chromium.launch()
+    const context=await browser.newContext()
+    const page=await context.newPage()
+    await page.goto("https://www.automationtesting.in/windows.html")
+    const txtAutomation = page.locator("//h1[text()='Automation Demo Site ']")
+    console.log(await txtAutomation.textContent());
+    const clickOption = page.locator("//button[text()='  click  ']")
+    await clickOption.click()
+    await page.waitForLoadState('networkidle")
+   const allPages =  context.page()
+   console.log("Count of all pages", allPages.length);
+   const firstPage =allPages[0]
+   const secondPage=allPages[1]
+
+   const setAutomation  = secondPage.locator("//h1[contains(text(),'Selenium automation')]")
+   console.log(await setAutomation.textContent())
+  
+  await firstpage.bringtToFront()
+ 
+  const firstTextAutomation = firstpage.locator("//h1[text()='Automation Demo']")

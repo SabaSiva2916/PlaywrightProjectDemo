@@ -1,0 +1,57 @@
+Check():
+-------
+  -->use for check box and Radio box
+  -->Check() ensure the checkbok is checked, and does nothing if its already checked.
+
+uncheck():
+-------
+  -->The checkbox is unselected
+  -->This ensure the checkbox is unselected.It it's already unchecked, playwright does nothing and doesn't throw an error.
+
+Mouse hover Action:
+-------------------
+ Locator:C
+ -------
+  hover()-m
+
+
+
+
+
+test("launch". asynch({page}) => {
+    await page.goto(url);
+    await page.setPortSize({width: 1356, height:756})
+    const checkbox = page.locate("#Checkbox-cricke");
+    await checkbox.click()
+    await checkbox.uncheck()
+
+    const mousehoverCourse = page.locate("//a[text()=' Course']");
+    await mousehoverCourse.hover()
+
+   // const btnClickBigData=page.locate("//a[text()='Big Data']");
+   // await btnClickBigData.click()
+ mouse hover action again
+   const oracleMouseHover = page.locate("//a[text()='Oracle Training']")
+   await oracleMouseHover.hover()
+
+
+   const btnRightClick = page.locate("//a[text()='gmail']")
+   btnRightClick.click(clickCount: 1)
+
+//For double click
+   const txtSearchBox = page.locate("//input[@name='q']")
+   await txtSearchBox.fill("Welcome Java")
+   await txtSearchBox.click(clickCount:2);
+     (or)  
+   await txtSearchBox.dblClick();
+
+//Rigth click
+  const btnGmail =page.locate("//a[text()='gmail']")
+  await btnGmail.click({button: "right"})
+
+//Drag & Drop 
+  const drag = page.locate("#credit2")
+  const drop = page.locate("#java-class")
+  await drag.dragTo(drop)
+ 
+});

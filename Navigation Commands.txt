@@ -1,0 +1,10 @@
+Navigation Commands:
+----------------------
+  To go backward:
+     await page.goBack();
+
+  To go forward:
+     await page.goForward();
+
+  To reload
+     await page.reload()

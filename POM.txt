@@ -1,0 +1,122 @@
+import { chromium } from "@playwright/test";
+
+export class BaseClass {
+  /**
+   -*
+   * @param {import("@playwright/test").Page} page
+   * @param {import("@playwright/test").BrowserContext} context
+   * @param {import("@playwright/test").Browser} browser
+   */
+  constructor(page, context, browser) {
+    this.page = page;
+    this.context = context;
+    this.browser = browser;
+  }
+
+  static async browserLaunch() {
+    const browser = await chromium.launch();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    return new BaseClass(page, context, browser);
+  }
+
+  async enterUrl(url) {
+    await this.page.goto(url);
+  }
+
+  findLocator(loc) {
+    return this.page.locator(loc);
+  }
+
+  async enterText(loc, data) {
+    await this.findLocator(loc).fill(data);
+  }
+
+  async elementClick(loc) {
+    await this.findLocator(loc).click();
+  }
+
+  async getInputValue(loc, attrName) {
+    return await this.findLocator(loc).inputValue(attrName);
+  }
+}
+
+
+
+
+
+
+
+
+--------------------------------------
+
+
+
+
+
+
+import { BaseClass } from "../base/BaseClass";
+
+export class LoginPage extends BaseClass {
+  constructor(page, context, browser) {
+    super(page, context, browser);
+    this.txtuserName = "#username";
+    this.txtpassWord = "#password";
+    this.btnlogin = "#login";
+  }
+
+  async loginApp(username, passWord) {
+    await this.enterText(this.txtuserName, username);
+    await this.enterText(this.txtpassWord, passWord);
+    await this.elementClick(this.btnlogin);
+  }
+}
+
+
+
+
+
+-----------------------------------------
+
+
+import { BaseClass } from "../base/BaseClass";
+
+export class SearchHotelPage extends BaseClass {
+  constructor(page, context, browser) {
+    super(page, context, browser);
+    this.txtWelcomeMsg = "//td[text()='Welcome to Adactin Group of Hotels']";
+    this.txtUserName = "#username_show";
+  }
+
+  getTxtWelcomeMsg() {
+    return this.findLocator(this.txtWelcomeMsg);
+  }
+
+  getTxtUserName() {
+    return this.getInputValue(this.txtUserName);
+  }
+}
+
+
+
+----------------------------------------------
+
+
+// @ts-check
+import { test, expect } from "@playwright/test";
+import { BaseClass } from "../base/BaseClass";
+import { LoginPage } from "../page/LoginPage";
+import { SearchHotelPage } from "../page/SearchHotelPage";
+
+test("get started link", async ({}) => {
+  const base = await BaseClass.browserLaunch();
+  await base.enterUrl("https://adactinhotelapp.com/index.php");
+  const loginPage = new LoginPage(base.page, base.context, base.browser);
+  await loginPage.loginApp("nitish123", "3XEO5L");
+
+  const searchPage = new SearchHotelPage(base.page, base.context, base.browser);
+  await expect(searchPage.getTxtWelcomeMsg()).toBeVisible();
+  expect(await searchPage.getTxtUserName()).toContain("nitish123");
+  expect(await searchPage.getTxtUserName()).toBe("Hello nitish123!");
+});
+

@@ -1,0 +1,19 @@
+Debug tests in UI mode:
+-----------------------
+ ->Debugging your tsts with UI mode for a better developer experience where you can easily walk through each step of the test and visually see what was happening before,during and after each step.
+ ->UI mode also comes with many other features such as the locator picker, watch mode and more.
+
+cmd --> npx playwirght test --ui
+
+Debug tests with the playwright Inspector:
+-----------------------------------------
+ ->To debug all tests,run the playwright test command followed by the --debug flag.
+cmd -> npx playwright test filename.spec.js --debug
+
+vs code debugger:
+-----------------
+ ->open the test in vs code
+ ->Set a break point on problem line
+ ->Create -vscode/launch.json
+ ->Add the json script inside the file
+ ->Press F5 to lauch debugger

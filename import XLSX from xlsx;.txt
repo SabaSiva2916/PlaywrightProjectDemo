@@ -1,0 +1,127 @@
+import XLSX from "xlsx";
+
+const filePath = "location";
+const wb = XLSX.readFile(filePath);
+console.log(wb.SheetNames);
+const sheet = wb.sheets["sheet1"]
+const jsonData = XLSX.utils.sheet_to_json(sheet);
+console.log(jsonData);
+console.log(jsonData[0]);
+console.log(jsonData[0].FlightCountry);
+console.log(jsonData.map((e) =>e.FlightCountry));
+jsonData[1].FlightCountry = "USA";
+jsonData[1[.destination = 100;
+console.log(jsonData);
+
+const newSheet = XLSX.utils.json_to_sheet(jsonData);
+wb.sheets["Sheet1"] =  newSheet;
+XLSX.writeFile(wb,filePath);
+console.log("Updaated Successfully");
+
+-----------------------------------------------------
+import XLSX from "xlsx";
+
+const filePath = "C:/Users/Velmurugan/Playwright/testdata/Data.xlsx";
+const wb = XLSX.readFile(filePath);
+console.log(wb.SheetNames);
+const sheet = wb.Sheets["Sheet1"];
+const jsonData = XLSX.utils.sheet_to_json(sheet);
+console.log(jsonData);
+console.log(jsonData[0]);
+console.log(jsonData[0].FlightCountry);
+console.log(jsonData.map((e) => e.FlightCountry));
+jsonData[1].FlightCountry = "USA";
+jsonData[1].destination = 100;
+jsonData[1].originYear = 2015;
+console.log(jsonData);
+const newSheet = XLSX.utils.json_to_sheet(jsonData);
+wb.Sheets["Sheet1"] = newSheet;
+XLSX.writeFile(wb, filePath);
+console.log("Updated successfully");
+
+---------------------------------------------------------------
+
+import XLSX from "xlsx";
+
+const filePath = "C:/Users/Velmurugan/Playwright/testdata/Data.xlsx";
+const wb = XLSX.readFile(filePath);
+console.log(wb.SheetNames);
+
+const x = [
+  { Name: "Greens", Branch: "OMR" },
+  { Name: "Greens", Branch: "Thoraipakkam" },
+];
+
+console.log(x);
+
+const newSheet = XLSX.utils.json_to_sheet(x);
+wb.Sheets["XYZ"] = newSheet;
+wb.SheetNames.push("XYZ");
+XLSX.writeFile(wb, filePath);
+console.log("Sheet udated");
+----------------------------------------------------------------------------------
+
+// @ts-check
+import { test, expect } from "@playwright/test";
+import { BaseClass } from "../base/BaseClass";
+
+test("get started link", async ({}) => {
+  const base = await BaseClass.browserLaunch();
+  await base.enterUrl("https://adactinhotelapp.com/index.php");
+  await base.enterText("#username", "nitish123");
+  await base.enterText("#password", "3XEO5L");
+  await base.elementClick("#login");
+  const welcomeMenu = base.findLocator(
+    "//td[text()='Welcome to Adactin Group of Hotels']"
+  );
+  await expect(welcomeMenu).toBeVisible();
+  const attrValue = await base.getInputValue("#username_show", "value");
+  expect(attrValue).toContain("nitish123");
+  expect(attrValue).toBe("Hello nitish123!");
+});
+
+
+import { chromium } from "@playwright/test";
+
+export class BaseClass {
+  /**
+   -*
+   * @param {import("@playwright/test").Page} page
+   * @param {import("@playwright/test").BrowserContext} context
+   * @param {import("@playwright/test").Browser} browser
+   */
+  constructor(page, context, browser) {
+    this.page = page;
+    this.context = context;
+    this.browser = browser;
+  }
+
+  static async browserLaunch() {
+    const browser = await chromium.launch();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    return new BaseClass(page, context, browser);
+  }
+
+  async enterUrl(url) {
+    await this.page.goto(url);
+  }
+
+  findLocator(loc) {
+    return this.page.locator(loc);
+  }
+
+  async enterText(loc, data) {
+    await this.findLocator(loc).fill(data);
+  }
+
+  async elementClick(loc) {
+    await this.findLocator(loc).click();
+  }
+
+  async getInputValue(loc, attrName) {
+    return await this.findLocator(loc).inputValue(attrName);
+  }
+}
+
+

@@ -1,0 +1,21 @@
+To get data from Excel :
+ In playwright we need to install  xlsx
+
+
+We have two format:
+ 1 xlsx 
+ 2 exceljs
+
+import XLSX from 'xlsx'
+
+const workBook  = XLSX.readFile("C:/Users/Lenovo/Playwright-Workspace/data/TestData.xlsx")
+const sheetNames = workBook.SheetNames;
+
+const sheet = workBook.Sheets["Sheet1"];
+const jsonData = XLSX.utils.sheet_to_json(sheet);
+
+
+console.log(jsonData[0].FlightName)
+console.log(jsonData[0])
+
+console.log(jsonData.map(e=> e.FlightName))

@@ -1,0 +1,22 @@
+ScrollUp & ScrollDown:
+--------------------
+
+test("Launch", async({page}) =>{
+
+     await page.setViewportSize({width: 1200, height:1600})
+     await page.goto();
+//ScrollDown to particular WebElement    
+     const section3 = page.locator("")
+     await section3.scrollIntoViewIfNeeded();
+
+     
+
+})
+
+ScrollDown using Pixcels:
+------------------------ 
+page.evaluate(() =>{window,scrollBy(0,600)})
+
+ScrollDown till botton of page:
+------------------------------
+page.evaluate(() =>{window.scrollBy(0,document.body.scrollHeigth)})

@@ -1,0 +1,40 @@
+isVisible() - Checks if the element is visible on the page
+isHidden()  - Checks if an element is not vissible on the page (e.g. display : none, visibility:hidden, offscreen)
+
+isEnabled() - checks if the element is enabled to receive input or interaction
+isDisabled()- checks if an element is disabled (i.e., cannot be interacted with).
+
+
+isChecked() - checks if a checkbox or radio button is selected (checked)
+
+isEditable() - Checks if an input, select or text area element is editable (not read only and not disabled)
+
+
+test("Launch", async ({page}) =>{
+
+     await page.goto("https://www.facebook.com")
+     await page.setViewPortSize({width: 1366, height: 786})
+    
+     const txtEmailId = page.locator("#mail")
+     const isFound =await txtEmailId.isVisible()
+     console.log(isFound)
+ 
+     const txtEmailId = page.locator("//img[@id='image']")
+     const isFound1 = await txtEmailId.isHidden();
+     console.log(isFound1)
+
+     const txtEmailId = page.locator("#inLineFormInputGroup")
+     await txtEmailId.fill("98765")
+    
+     const isEnab = await txtEmailId.isEnabled()
+     console.log(isEnab)
+  
+     const isDis = await txtEmailId.isDisabled()
+     console.log(isDis)
+
+     page.waitFor
+  
+     
+
+
+})

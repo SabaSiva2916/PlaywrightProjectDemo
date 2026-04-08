@@ -1,0 +1,25 @@
+We are entering the value to text box using fillMethod.
+ We need to retrive the value form the text for text validation.
+
+inputValue()
+
+To get the inner text value form the Webpage ---> innerText()
+
+To get User typed Value --- inputValue()
+User seen text from UI  --- innerText()
+Need HTML tag           --- innerHtml()
+Debug raw DOM text      --- textContent() [All text from DOM, Vissible + hidden]
+
+How to handle Checkbox and Radiobutton
+to handle checkbox
+----------------
+ check()
+ uncheck()
+
+check()--- used to select the checkbox
+uncheck() -- used to deselct the checkbox
+
+To check whether the check box is selected or not
+ toBeChecked() --> Return type : Boolean
+
+If it return true -- 

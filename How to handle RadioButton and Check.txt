@@ -1,0 +1,36 @@
+How to handle RadioButton and Checkbox:
+  To select Checkbox--> check()
+  To Deselect checkbox --> uncheck()
+
+  To select RadioButton --> check().
+For Radiobutton ---> uncheck() is not present.
+
+how to perform mouse action:
+Mouse action are:
+ 1.Mouse Hover Action
+ 2.Right click
+ 3.Double click
+ 4.drag and drop
+
+To perform mouse hover action --> hover()
+To perform Right click --> click({button: 'rigth'})
+
+To perform keyboard Acction:
+common:
+ keyboard.press()
+
+Enter the username:
+ Select the enitre username, cut the username and past into the password field.
+
+To perform  drag and drop: dragTo().
+To do these, We need to find two element.
+1.source [From where we are going to drag]
+2.desti  [ To where we are going to drop]
+
+When dragTo() method is not working we can use MouseAPI concpet to perform drag and drop.
+Mouse API works with Screen coordinates
+x and y cordinates along with width and height
+
+
+
+

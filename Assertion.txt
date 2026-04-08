@@ -1,0 +1,17 @@
+Assertion:
+-----------  
+ Validation or verification.
+We are going to validate actual result with expected result during test execution.
+If actual and expected result are same --> Test case pass
+If actual and expected result are not same ---> Test case fail
+
+1.toBe() ---> Value comparison
+2.toContain() --> Partial text match
+3.toBeVisible() -->Element visible
+4.toBeHidden() ---> For Element hidden
+5.toHaveText() ---> Validate element text
+6.toHaveValue() ---> validate input value
+7.toHaveURL()   ----> validate page url
+8.toHaveTitle() ----> Validate page title.
+
+In Playwrigth assertion ae Auto-waiting.It waits automatically untill the condition become true or timeout happens.

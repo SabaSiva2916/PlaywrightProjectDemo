@@ -1,0 +1,74 @@
+Window Handling concept:
+---------------------------
+ Switching of tabs and window.
+
+
+ //   await page.goto("https://www.amazon.in/");
+  //   await page.locator("#twotabsearchtextbox").fill("iphone");
+  //   await page.locator("#twotabsearchtextbox").press("Enter");
+
+  //   await page
+  //     .locator(
+  //       "(//a[@class='a-link-normal s-line-clamp-2 puis-line-clamp-3-for-col-4-and-8 s-link-style a-text-normal'])[1]",
+  //     )
+  //     .click();
+
+  //   await page.waitForTimeout(3000);
+  //   const pages = context.pages();
+  //   console.log("Total Number of pages", pages.length);
+  //   const secondPage = pages[1];
+  //   console.log(await secondPage.title());
+  //   console.log(await secondPage.url());
+  //   const text = await secondPage
+  //     .locator("(//span[@class='a-price-whole'])[5]")
+  //     .textContent();
+  //   console.log(text);
+  //   await page.waitForTimeout(3000);
+
+import test, { chromium } from "@playwright/test";
+import Baseclass from "../UtilityClass/Baseclass";
+
+test("browser launch", async () => {
+  const browser = await chromium.launch({ headless: false });
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("https://www.amazon.in/");
+  await page.locator("#twotabsearchtextbox").fill("iphone");
+  await page.locator("#twotabsearchtextbox").press("Enter");
+
+  const [newPage] = await Promise.all([
+    context.waitForEvent("page"),
+    await page
+      .locator(
+        "(//a[@class='a-link-normal s-line-clamp-2 puis-line-clamp-3-for-col-4-and-8 s-link-style a-text-normal'])[1]",
+      )
+      .click(),
+  ]);
+
+  await page.waitForLoadState();
+
+  const pages = context.pages();
+  console.log("Total Opened browser :", pages.length);
+  const secondPage = pages[1];
+
+  const productName = await secondPage.locator("#productTitle").textContent();
+  console.log("Product Name :", productName);
+
+  const price = await secondPage
+    .locator("(//span[@class='a-price-whole'])[5]")
+    .textContent();
+  console.log("Phone price :", price);
+
+  //[]
+  await pages[0].bringToFront();
+
+  await page.waitForLoadState();
+
+  const phoneName = await page
+    .locator(
+      "(//a[@class='a-link-normal s-line-clamp-2 puis-line-clamp-3-for-col-4-and-8 s-link-style a-text-normal'])[1]",
+    )
+    .textContent();
+  console.log(phoneName);
+  await page.waitForTimeout(3000);
+});

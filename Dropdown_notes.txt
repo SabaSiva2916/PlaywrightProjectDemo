@@ -1,0 +1,104 @@
+import test from '@playwright/test';
+
+test("Launch", async ({ page }) => {
+    await page.goto("https://www.omrbranch.com/apitestingtraininginchennaiomr")
+    await page.setViewportSize({ width: 1566, height: 900 })
+
+    const ddnCountryList = page.locator("#country-list")
+
+    // const allOptions = await ddnCountryList.evaluate((select) => {
+    //     const allOptions = select.options
+    //     const all = Array.from(allOptions)
+    //     let arr = [];
+    //     for (let i of all) {
+    //         let text = i.label
+    //         arr.push(text)
+    //     }
+    //     return arr;
+    // })
+
+    const allOptions = await ddnCountryList.evaluate(select => Array.from(select.options).map(e => e.label))
+
+
+    //console.log(allOptions);
+
+    for (let j of allOptions) {
+        console.log(j);
+    }
+
+
+
+
+    await page.waitForTimeout(30000)
+
+});
+
+--------------------------------------------------------------
+const("launch", async ({page}) =>{
+    await page.goTo("url")
+    await page.setViewPortSize({width : 2000, height : 3000})
+    const ddnskills = page.locate("#skills")
+    ddnskills.selectOption([{ index:1}, {index:2}, {index:3}])
+
+})
+-----------------------------------------------------------
+const("launch" , async ({page}) =>{
+    await page.goTo("url")
+    await page.setViewPortSize({width : 2000, height : 3000})
+    const ddnskills = page.locate("#skills")
+//Get the all options size
+
+ const allOptionsLen = await ddnskills.evaluate((select) =>{
+      const len = select.options.length
+      return len
+ })
+
+ console.log(allOptionsLen)
+
+//Select all options ---> index
+ let arr = []
+ for(let i=0; i<allOptionsLen; i++){
+    arr.push({index : i})
+ }
+  ddnskils.selectOption(arr)
+
+})
+})
+------------------------------------------------
+Select All options using label
+
+const("launch" , async ({page}) =>{
+    await page.goTo("url")
+    await page.setViewPortSize({width : 2000, height : 3000})
+    const ddnskills = page.locate("#skills")
+    const allOptonslables = await ddnskills.evaluate((select) =>{
+      const allOptions = select.options
+      const all = array.from(allOptions)
+      let allOptionsText = []
+      all.forEach(value,index)  =>{
+        alloptionsText.push(value.label)
+
+  })
+    
+   return allOptionsText
+})
+ await ddskils.selectOption(allOptionsText)
+
+//print all Selected options
+const allSelectedOptionsText = await ddnskils.evaluate(select => Array.from(select.selectedOptions).map(e => e.lables)
+}
+
+allSelectedOptionsText.forEach((value, index) =>{
+    console.log(value)
+ })
+
+//To Check dropdown is isMutiple or not
+const multiple = await ddnskills.evaluate(select => select.mutiple)
+ console.log(mutiple)
+
+await ddnskills.selectOption([])
+
+
+
+})
+-------------------------------------------------------------

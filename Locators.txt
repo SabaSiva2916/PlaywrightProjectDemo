@@ -1,0 +1,31 @@
+Locators:
+-----------
+getByRole()
+getByLable()
+getByPlaceHolder()
+getByText()
+locator()
+
+1.getByRole():
+
+DOM:
+<button type="submit">Login</button>
+
+await page.getByRole("button",{name:"login"})
+
+2.getByPlaceHolder():
+<input type="text" class="inputtext _55r1 _6luy" name="email" id="email" data-testid="royal-email" placeholder="Email address or phone number" autofocus="1" autocomplete="username webauthn" aria-label="Email address or phone number" fdprocessedid="4z8kyh">
+
+await page.getByPlaceHolder("Email address or phone number")
+
+3.getByText()
+<button value="1" class="_42ft _4jy0 _6lth _4jy6 _4jy1 selected _51sy" name="login" data-testid="royal-login-button" type="submit" id="u_0_5_PR" fdprocessedid="dt4g2l">Log in</button>
+
+await page.getByText("Log in")
+
+4.locator()
+Inside locator we can pass either xpath or cssselector
+
+
+
+

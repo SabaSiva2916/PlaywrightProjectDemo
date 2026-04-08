@@ -1,0 +1,133 @@
+Locators in Playwright:
+---------------------
+ ->Locators are used to identify and interact with elements on a web page.
+
+Types of Locators in playwright:
+1.getByRole()
+2.getByText()
+3.getByLabel()
+4.getByPlaceholder()
+5.getByTestId()
+
+CssSelector
+Xpath
+
+In playwrigth, Xpath will work, but its highly recommends avoiding it if possible.
+
+playwright automatically waits unitil element is visible and clickable.
+
+To locate any element on the Webpage --> We need to inspect and Open the DOM.
+DOM --> Document Object Model.
+    --> Written by using HTML language.
+
+Each element on the Webpage contains node in the dom.
+Each has node has it own tagName, attributeName, attributeValue and innerText.
+
+1.Locator using id
+---------------------
+For getting id value---> #
+<input type="text" name="username" id="username" class="login_input" value="" fdprocessedid="bayq89">
+
+await page.locator("#username");
+
+2.Locator using class:
+--------------------------
+For getting class value --> .
+<input type="text" name="username" id="username" class="login_input" value="" fdprocessedid="bayq89">
+await page.locator(".login_input");
+
+<input type="text" name="username" id="username" class="login input" value="" fdprocessedid="bayq89">
+Note:
+ If class attribute is contains more than one word which seperate by space, we need to repalce that space into dot.
+await page.locator(".login.input");
+
+3.Locator by attribute
+await page.locator("[id='username']");
+
+
+4.Locator by text
+<a href="Register.php">New User Register Here</a>
+await page.getByText("New User Register Here");
+
+5.Locator by role:
+<input type="Submit" name="login" id="login" class="login_button" value="Login" fdprocessedid="e1o5l8">--> Login button
+
+await page.getByRole('button',{name:'login'})
+
+<input type="password" name="password" id="password" class="login_input" value="" fdprocessedid="pn82rh"> --> password text filed
+await page.getByRole('textbox',{name:'password'})
+
+6.Locator by label
+<label class="xr2eeqj xwyjyys x1al4vs7 xmper1u xzwoauc x193iq5w x6ikm8r x10wlt62 x47corl x10l6tqk xlyipyv x1d7kzl9 xii2z7h x11xpdln xuxw1ft xi81zsa x1hp4nu4 xcvok8t x1woyocn x1kf5lb5 x183l01m x1d72o" for="_R_64qjbjb9pb6amH1_">Email address or mobile number</label>
+
+await page.getByLable("Email address or mobile number")
+
+7.Locator by placeholder
+<input class="form-control" id="email" type="email" placeholder="Email Address*" name="email" required="" fdprocessedid="w7xly">
+
+await page.getByPlaceholder("Email Address*);
+
+8.Locator by TestId
+<button data-testId="loginButton">login</button>
+getByTestId("loginButton")
+
+9. 
+ <select name="day">
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+ </select>
+
+From the option --> to select 1st
+
+await page.locator("select[name='day']>option").first().click()
+
+From the option ---> to select last option
+ await page.locator("select[name='day']>option").last().clik();
+
+From the option --> to select inbetween
+
+ await page.locator("select[name='day']>option").nth(indexNo).clik();
+
+
+
+await page.locator("a[class='a-link-normal s-line-clamp-2 puis-line-clamp-3-for-col-4-and-8 s-link-style a-text-normal']").nth(2).click();
+
+css:
+-----
+Syntax:
+ tagName[attributeName='attributeValue']
+
+Each element of webpage is represented  by node in dom.
+Each node contaisn tagName, attributeName, attributevalue
+
+By using css how to get the id value:
+---------------------------------------
+To locate the id value : #
+<input class="form-control" id="email" type="email" placeholder="Email Address*" name="email" required=""
+
+#email
+
+By using css to get the class value:
+----------------------------------
+to locate the class value: .
+
+Xpath:
+------
+//tagName[@attributeName='attributeValue']
+To locate the inner text element we can use Xpath
+
+<button name="login>login button</button>
+//tagName[text()='fulltext']
+//button[text()='login button']
+
+
+If inner text is longer--> we can use contains(text())
+//button[contains(text(),'login')]
+
+
+
+
+

@@ -1,0 +1,106 @@
+Xpath:
+------ 
+   -> id, class are not present
+   -> Validate the locators
+
+Types:
+------
+ Two type
+1.Absolute xpath (/)
+2.Relative Xpath (//)
+
+Xpath Syntax:
+-----------
+//tagName[@attributeName='attributevalue']
+
+Notes:
+  ->xpath is a selenium technique to navigate through a page's HTML Structure
+  ->XML path Language
+  ->XML Stands for eXtensible Markup Language
+
+Validate the locators:
+  - From the xpath
+  - Html window - ctrl+ F
+  - Copy and paste the xpath in search box
+  - verify 1 of 1 iss matching
+//tagName[@attributeName='attributeValue']
+//input[@id='email']
+//input[@id='pass']
+
+1 of 1  : Valid locator
+0 of 0  : Invalid locator
+1 of N  : Valid locator but add the position.
+
+1 of N:
+-------
+(xpath)[position]
+(//inputp@class='login_input'])[1]
+
+Note:
+ Find the locator in html window -- id, class is present? If yes, form the xpath ad verify
+1 of 1 : valid locator
+0 of 0 : Invalid Locator take alternative locator
+1 of n : Valid locator but add the position
+
+id,class-not present:
+------------------------
+//button[@value='login']
+
+fill() --> Method
+----
+  Used to enter text value to text box
+
+click() --> Method
+------
+  --button
+  --image
+  --link
+  --radio button
+  --checkbox
+
+text:
+-----
+//tagName[text()='textName']
+
+//span[text()='Digital Marketing Training']
+//td[text()='Existing User login - Build 1']
+
+text : contains:
+----------------
+   ->Find the locator for lengthier text
+   ->In a text some portions are changing dynamically
+
+//tagName[contains(text(),'partially text')]
+
+attribute value : contains:
+--------------------------
+  >Find the locator for lengthier attribute
+  ->In a attibute value some portions are changing dynamically
+
+  //tagname[contains(@attributename,'partially attribute value')]
+------------------------------------------------------------------------------------------------
+Code : To print text into console
+
+import test from @playwright/test
+
+test("launch", async ({page}) =>{
+    await page.gotTo("https://www.facebook.com");
+    await page.setViewportSize({width: 1366, height:786})
+    const textLoginPage =page.locator("//h2[text()='facebook']")
+    const message= await textLLoginPage.context();
+    console.log(message)
+
+});
+
+-----------------------------------------------------------------------------------------
+getAttribute:
+----------
+ attributevalue - getAttribute("attributeName")
+
+textbox:
+-------
+<input type="text" id="email" value="Greens"/>
+
+page:c
+----
+getAttribute()-> m

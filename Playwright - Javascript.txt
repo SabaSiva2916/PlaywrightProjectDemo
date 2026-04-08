@@ -1,0 +1,90 @@
+Playwright - Javascript
+
+Playwright Introduction - Installation & Setup
+Introduction:
+ playwright is an open source automation framework developed by microsoft that helps you test Web applications across multiple browser - quickly, reliably, and at scale.
+
+Why use playwright test for End-to-End testing?
+ 1.Purpose built for E2E testing
+     Playwright test was specifically designed to handle end-to-end testing with powerful and flexible features.
+ 2.Support all Major rendering engines.
+     Chromium (like Google Chrome, Edge)
+     Webkit (like safari)
+     Firefox
+ 3.Cross-platform compatibility
+    Works on Windows, Linux and Macos
+ 4.Run test anywhere
+    Locally on your machine
+    On CI/CD pipelines (like Github Actions, Jenkins, Gitlab)
+ 5.Run in headless or headed Mode
+    Headless : runs without opening a browser window (faster, for CI)
+    Headed : Opens the browser so you can see the test live
+ 6.Build-in mobile emulation
+    Simulates Google Chrome on Android
+    Simulates Mobile safari on iphone/ipad.
+
+
+Playwright Test Runner:
+  1.Built in testing framework to:
+      Write, run and debug end to end test
+      Handle retries, screenshots, video recording etc
+  2.Smart wait & auto-waiting
+      Automatically Waits for elements to be visible, enable etc
+  3.Multiple tabs, frames, and user contexts
+      Test Scenario involving multiple users or complex navigation
+
+Compared to Others:
+    Tools			Multi-browser		Auto-waiting		Mobile Emulation		Built-in-Test Runner
+   PlayWright                      yes			  yes			     yes				yes
+   puppeteer	                 chromium only            Yes			     No					No
+   Selenium			 yes                       Manual		     Limited				No
+
+To create Playwrigth project:
+--------------------------
+1. create new empty folder in our local Machine
+2. Form the created folder open command prompt
+In the command prompt type the command:
+   npm init playwright@latest
+   Then select javascript -->click Enter
+
+3.Import the created folder to vscode editior
+   Folder structure:
+     node_modules
+     tests
+     tests-example
+     .gitignore
+     package-lock.json
+     package.json
+     playwrigth.config.js
+
+playwrigth.config.js --> It contains detailed information about the playwright.
+                         
+To create playwrigth file we need use tests folder.
+Syntax:
+ -----
+filename.spec.js
+
+4.Write browser launch code in sepc.js file 
+
+Page ---> class
+ page--> Method
+   goto() --> used to lauch Url
+   title() -> used to get the title from the Webpage
+   url()   -> used to get the Url form the Webpage
+   setViewPortSize() --> used to maximize the Window
+   waitForTimeOut()  --> used to set time to wait 
+
+To execute the script from playwright:
+execute without headed:
+-------------------------
+  npx  playwright test -g "testname"
+
+execute with headed
+--------------------
+  npx playwright test -g "testname" --headed
+
+execute all spec.js inside tests folder with headed mode
+------------------------------------------------------------
+  npx playwright test --headed
+
+ 	 

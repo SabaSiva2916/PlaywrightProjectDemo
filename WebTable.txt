@@ -1,0 +1,58 @@
+table:
+thead ---> tr -->th
+tbody ---> tr -->td
+
+
+test("Launch", async({page}) =>{
+
+   const context = page.context()
+   await page.setViewportSize({width : 1200, height: 1600})
+   await page.goto("");
+  const tRow = page.locator("//table[@id='table[@id='dataTable']//tbody//tr//td[3]")
+  for(int i=0; i<tRow.count(); i++){
+    const data= await tRow.nth(i).textContent();
+    console.log(data);
+
+  }
+})
+
+------------------------------------------------------------------------------------------
+test("Launch", async({page}) =>{
+
+   const context = page.context()
+   await page.setViewportSize({width : 1200, height: 1600})
+   await page.goto("");
+  const tRow = page.locator("//table[@id='table[@id='dataTable']//tbody//tr")
+  for(int i=0; i<tRow.count(); i++){
+     const tData = tRow.nth(i).locator("//td")
+  for(int j=0; j<tData.count(); j++){
+            const data= tData.nth(i).textContent();
+         Console.log(data)
+  }
+  }
+})
+------------------------------------------------------------------------------------------------
+test("Launch", async({page}) =>{
+
+  const context = page.context()
+  await page.setViewPortSize({width:1200, height:1600})
+  await page.goto("");
+  const tHeadData = page.locate("//table[@id='dataTable']//thead//tr//th")
+  const tBodyRow = page.locate("//table[@id='dataTable']//tbody//tr")
+
+  for(le i=0; i<await tBodyRow.count(); i++){
+   const tData =  tBodyRow.nth(i).locator("//td")
+  for(let j=0; j<await tData.count(); j++){
+   const tData= await tHeadData.nth(j).textCOntent()
+    if(tData.includes("name")){
+     console.log( await tData.nth(j).textCOtent()) ;
+
+   }
+   
+ }
+
+  }
+
+
+
+})

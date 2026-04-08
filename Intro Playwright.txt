@@ -1,0 +1,34 @@
+import test, {chromium} from "@playwright/test"
+
+test("Greens", async() =>{
+     //Initiate Browser Details --> chrome
+   const browser =  await chromium.launch()
+   const context =await browser.newContext()
+     //create a new page
+    const page = await context.newPage()
+     //Enter fb url
+    await page.goto("https://www.facebook.com/")
+    console.log(await page.title());
+    await page.waitForTimeout(2000)
+
+    const page2 = await context.newPage()
+    //Enter amazon url
+    await page2.goto("https://www.amazon.com/")
+    console.log(await page2.title());	
+    await page2.waitForTimeout(2000)
+
+   //TO move the focus from page2 to page
+    await page.bringToFront()
+    console.log(await page.title());
+    const txtUsername = page.locate("#email")
+    await txtUsername.fill("Greens OMR")
+    const username = await  txtUsername.inputValue()
+    console.log(username)
+    await page2.waitForTimeout(2000)
+
+})
+
+
+
+chromium --> Tabs inside same window
+Firefox & Webkit --  Separate Windows (playwright limitation)

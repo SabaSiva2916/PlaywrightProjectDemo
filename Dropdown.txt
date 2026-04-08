@@ -1,0 +1,48 @@
+Dropdown:
+---------
+<Select> tag --> 90% of dropdown it will be present in select tag
+To select the dropdown ---> selectOption()
+
+In SelectOption()--> we pass value, lable & index.
+
+<select id="country">
+  <option value="Ind">India</option>
+  <option value="us">USA</option>
+</select>
+
+
+value ---> used to value attribute
+textContext---> used to get inner value
+
+Dropdown:
+ 1.single Select---> We can select only one option
+ 2.Mutli Select --> We can select more than one options
+How will get dropdown can select mutiple value?
+ 1st locate the dropdown, we need to get the getAttribute("mutiple")
+If the vlaue is not null --> drop down can select more than one vale
+if the value is null -- That can select only one value.
+
+Non Select Dropdown:
+----------------------
+ Dropdown will be present in
+<div>, <input>, <ul>, <li>, <ol>
+
+
+Frames:
+--------
+Inside html tag if we have another html tag --> That is said to be frame
+When the element is present inside the frame, without get into frame, if we try to interact, it throw exception.
+To interact with element, 1st we need to get the frame, from frame we need to interact with the element.
+To get into the frame---> frameLocator()
+We can also use frame(); inside these we can pass name attribute.
+
+frameLocator():
+  most commonly used in playwrigth
+  It support auto-waitinh
+  It works well with nested frames
+
+frame():
+ It return a frame object
+ It is useful when we performing many actions inside the same frame
+
+

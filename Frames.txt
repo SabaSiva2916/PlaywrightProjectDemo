@@ -1,0 +1,131 @@
+Frames:
+-------
+   --> frame is a separated HTML document embedded inside another HTML document using the <iframe> tag.
+   --> It behave like a Web page inside a Webpage - With its own DOM,Javascript and even a different origin.
+
+test("FrameConcept", async({page}) =>(
+
+     await page.goto("https://www.omrbranch.com/javatraininginchenaiomr");
+     await page.setViewPortSize({width:1366, height:786})
+      //access frame
+  const frameLoc = page.frameLocator("#java-conent')
+  const txt = frameLoc.locator("//div[@class='WhyLearn']")
+  console.log(await txt.textContent()); 	
+  
+  //Print the paragraph outside of frame 
+ const para = page.locator("//p[contains(text(),'We undertake ')]")
+ console.log(await page.textContent());
+
+
+);
+
+import test from '@playwright/test';
+
+test("Launch", async ({ page }) => {
+    await page.goto("https://www.omrbranch.com/javatraininginchennaiomr")
+    await page.setViewportSize({ width: 1366, height: 786 })
+
+    //Print Paragraph
+    const para = page.locator("//p[contains(text(),'We undertake ')]")
+    console.log(await para.textContent());
+
+    //Access Automation frame
+    const automationFrame = page.frameLocator("//iframe[@src='https://www.omrbranch.com/public/html/automation.html']")
+    //Find the automation locator
+    const automation = automationFrame.locator("//h2[text()='Automation']")
+    console.log(await automation.textContent());
+
+    //Access Core java frame
+    const coreJavaFrame = automationFrame.frameLocator("#core-java")
+    //Find the locator of Corejava
+    const coreJava = coreJavaFrame.locator("//h4[text()='Core Java']")
+    console.log(await coreJava.textContent());
+
+
+    //Access OOPS frame
+    const oopsFrame = coreJavaFrame.frameLocator("#oops")
+    //Find the locator of oops
+    const oops = oopsFrame.locator("//p[text()='1.1 OOPS']")
+    console.log(await oops.textContent());
+
+    console.log(await para.textContent());
+    console.log(await coreJava.textContent());
+
+
+
+    await page.close()
+
+
+});
+
+
+
+..................................................
+
+ //Access 1.1 oops
+    const oopsFrame = page.frame({ name: "oops" })
+    //Find the locator of oops
+    const oops = oopsFrame.locator("//p[text()='1.1 OOPS']")
+    console.log(await oops.textContent());
+
+...................................................
+import test from '@playwright/test';
+
+test("Launch", async ({ page }) => {
+    await page.goto("https://www.omrbranch.com/javatraininginchennaiomr")
+    await page.setViewportSize({ width: 1366, height: 786 })
+
+
+    //Access 1.1 oops
+    const oopsFrame = page.frame({ url: "https://www.omrbranch.com/public/html/oops.html" })
+    //Find the locator of oops
+    const oops = oopsFrame.locator("//p[text()='1.1 OOPS']")
+    console.log(await oops.textContent());
+
+    await page.close()
+.......................
+
+
+import test from '@playwright/test';
+
+test("Launch", async ({ page }) => {
+    await page.goto("https://www.omrbranch.com/javatraininginchennaiomr")
+    await page.setViewportSize({ width: 1366, height: 786 })
+
+
+
+    //Frames count
+    const allCount = page.frames();
+    console.log(allCount.length);
+
+    await page.close()
+
+
+});
+
+
+.................................
+To get Total Number for frames present in the Webpage
+
+test("Launch", async ({ page }) => {
+    await page.goto("https://www.omrbranch.com/javatraininginchennaiomr")
+    await page.setViewportSize({ width: 1366, height: 786 })
+    //Frames count
+    const allCount = page.frames();
+    console.log(allCount.length);
+
+    for (const f of allCount) {
+        console.log(f.url());
+    }
+
+
+    await page.close()
+
+
+});
+
+
+
+
+
+

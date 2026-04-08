@@ -1,0 +1,79 @@
+mouse Hover Action 
+drag and drop
+Rigth click
+ click({button : right})
+
+double click
+dbclick()
+
+keyboard Actions:
+pages.keyboard.press(key)
+ pages.goto("https://www.google.com/");
+  // const txtSearchBox = await pages.locator("//textarea[@name='q']");
+  // await txtSearchBox.fill("Playwright");
+  // await txtSearchBox.dblclick();
+
+  await pages.locator("//a[text()='Gmail']").click({ button: "right" });
+  await pages.keyboard.press("ArrowDown");
+  await pages.keyboard.press("ArrowDown");
+  await pages.keyboard.press("Enter");
+
+
+Alert:
+------
+Alert -- Sudden pop up or warning message.
+ Once Alert occur without handling of alert we cant proceed for next step.
+
+Types of Alert:
+--------------------
+ 3 types of Alert
+1.Simple Alert
+2.Confirm Alert
+3.Prompt Alert
+
+Simple Alert:
+ Alert which contains only one button (i.e) ok --> such type is Simple Alert
+
+Confirm Alert:
+  Alert which contains ok and cancel, from that we need to click any one ---> such type is confirm alert
+
+Prompt Alert:
+  Alert which contains textbox and ok and cancel, We need to pass message and we need to perfrom action --> such type is prompt Alert.
+
+How to handle the alert:
+-----------------------
+page.on('dialog', async dialog =>{
+    console.log("Alert type :", dialog.type());
+    dialog.accept(); // To perform Ok
+    dialog.dismiss(); //TO perform cancel
+    dialog.accept("message"); //
+})
+
+dialog.type() --> We can get the type of alert
+dialog.message() --> We can get the message form alert
+dialog.accept() --> To perform ok
+dialog.dismiss() --> To perform cancel
+dialog.accept("message") --> To pass message and accept.
+
+page.once('dialog', async dialog =>{
+    console.log("Alert type :", dialog.type());
+    dialog.accept(); // To perform Ok
+    dialog.dismiss(); //TO perform cancel
+    dialog.accept("message"); //
+})
+
+page.once('dialog')
+ ->Listens only one time
+ ->Automatically removes itself
+ ->Best for single alert
+
+page.on('dialog')
+ ->Listens every time
+ ->It stay active untill manually removed
+ ->useful when mutiple alert are expected
+To remove:
+ page.off()
+
+Can we handle alert using keyboard in playwright?
+ No, because javascript alert are browser-level modal dialogs, not dom elements.
+They must be handle using the dialog even with accept() or dismiss() methods.

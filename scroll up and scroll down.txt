@@ -1,0 +1,56 @@
+scroll up and scroll down:
+
+Scroll :
+ Top to bottom
+ bottom to top
+
+We can scroll by using
+ 1.pixcel 
+ 2.Scroll untill element is vissible
+
+Till bottom of the page
+await page.evaluate(() =>{
+  window.scrollTo(0, document.body.scrollHeight);
+});
+
+bottom to top:
+await page.evaluate(() =>{
+  window.scrollTo(0, 0);
+});
+
+scroll by pixel:
+await page.evaluate(() =>{
+  window.scrollBy(0,500);
+});
+
+Scroll Untill Element is visible:
+await page.locator(locator).scrollIntoViewIfNeeded();
+
+page.evaluate() --> runs javascript inside the browser page, not in our node.js test file.
+playwrigth runs in Node.js environemnt
+But Webpage run in browser environment.
+evaluate()--> it helps to execute code inside the browser
+
+evaluate() --> sendd these function to browser.
+window.scrollTo()--> execute inside the browser and page scrolls down
+
+why we need to evalute() for scroll?
+ becasue 
+window, document, document.body---> these are browser object, which is not available in node.js.
+
+ScrollTo(x,y)
+ ->scrolls to exact position
+window.scrollTo(0,1000);
+Horizontal -0
+vertical - 1000px from top
+
+scrollBy(x,y)
+ ->scrolls realtive to current position
+window.scrollBy(0,500)
+move 500px down from the current position
+
+Screenshot:
+---------------
+1.Full page screenshot
+2.Browser focus screenshot
+3.Element screenshot
